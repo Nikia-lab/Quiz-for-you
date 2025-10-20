@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crush Quiz 💘</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    background: url('9310b820-4b03-460b-b452-fb5b2a6f45b6.png') no-repeat center center/cover;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(3px);
+    z-index: 0;
+  }
+
+  .quiz-box {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    width: 320px;
+    transition: all 0.5s ease;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+  }
+
+  button {
+    background: #fff;
+    color: #ff4081;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #ff80ab;
+    color: #fff;
+    transform: scale(1.05);
+  }
+
+  .hidden { display: none; }
+
+  .virus-text {
+    position: absolute;
+    color: #ff80ab;
+    font-size: 1.3rem;
+    font-weight: 600;
+    animation: fade 5s ease-out forwards;
+    z-index: 2;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  @keyframes fade {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.8); }
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-box">
+  <h1>💘 Crush Quiz 💘</h1>
+  <p id="question">Do you like me? 😳</p>
+  <div id="answers">
+    <button onclick="showNoOptions()">No 😢</button>
+    <button onclick="checkAnswer(true)">Yes 😍</button>
+  </div>
+
+  <div id="no-options" class="hidden">
+    <button onclick="nextNoOption(1)">Are you sure? 🤨</button>
+    <button onclick="nextNoOption(2)" class="hidden" id="reallySureBtn">Really sure? 😬</button>
+    <button onclick="nextNoOption(3)" class="hidden" id="thinkAgainBtn">Think again 😅</button>
+    <button onclick="stillNoClicked()" class="hidden" id="stillNoBtn">Still No 💔</button>
+    <button onclick="checkAnswer(true)" id="yesAgain" class="hidden">Okay fine 😍</button>
+  </div>
+</div>
+
+<script>
+function checkAnswer(isCorrect) {
+  if (isCorrect) {
+    window.location.href = "https://www.tiktok.com/@rndmoffcial03/video/7514295625526070536?q=relapse&t=1760966385007";
+  } else {
+    window.location.href = "https://www.tiktok.com/@rndmoffcial03/video/7512069005075647752?q=relapse&t=1760966385007";
+  }
+}
+
+function showNoOptions() {
+  document.getElementById("answers").classList.add("hidden");
+  document.getElementById("no-options").classList.remove("hidden");
+}
+
+function nextNoOption(step) {
+  const buttons = document.querySelectorAll("#no-options button");
+  buttons.forEach(btn => btn.classList.add("hidden"));
+
+  if (step === 1) {
+    document.getElementById("reallySureBtn").classList.remove("hidden");
+    document.getElementById("yesAgain").classList.remove("hidden");
+  } else if (step === 2) {
+    document.getElementById("thinkAgainBtn").classList.remove("hidden");
+  } else if (step === 3) {
+    showVirusEffect();
+    setTimeout(() => {
+      document.getElementById("stillNoBtn").classList.remove("hidden");
+    }, 7000);
+  }
+}
+
+// Virus animation
+function showVirusEffect() {
+  let count1 = 0;
+  const maxCount1 = 20;
+  const interval1 = setInterval(() => {
+    createVirusText("Sige hahayaan ko na 'to 😔");
+    count1++;
+    if (count1 >= maxCount1) {
+      clearInterval(interval1);
+      setTimeout(showSecondVirus, 2000);
+    }
+  }, 200);
+}
+
+function showSecondVirus() {
+  let count2 = 0;
+  const maxCount2 = 14;
+  const interval2 = setInterval(() => {
+    createVirusText("Pag-panget wala ng pag-asa 😭");
+    count2++;
+    if (count2 >= maxCount2) clearInterval(interval2);
+  }, 250);
+}
+
+function createVirusText(textContent) {
+  const text = document.createElement("div");
+  text.className = "virus-text";
+  text.textContent = textContent;
+  text.style.top = Math.random() * 90 + "%";
+  text.style.left = Math.random() * 90 + "%";
+  document.body.appendChild(text);
+  setTimeout(() => text.remove(), 5000);
+}
+
+// “Still No 💔” action – directly redirects
+function stillNoClicked() {
+  // short delay for effect
+  setTimeout(() => {
+    window.location.href = "https://www.tiktok.com/@rndmoffcial03/video/7512069005075647752?q=relapse&t=1760966385007";
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
